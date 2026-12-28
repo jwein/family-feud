@@ -1,5 +1,6 @@
-// Every sound is synthesised with the Web Audio API, so the project ships no
-// audio files and nothing copyrighted.
+// Sounds are synthesised with the Web Audio API, except the answer ding and
+// the wrong-answer buzzer, which play recorded clips from audio/ at Josh's
+// request.
 //
 // Browsers refuse to play audio until the user has interacted with the page,
 // which is why the board shows a "Tap to enable sound" overlay that calls
@@ -30,9 +31,44 @@ export function unlock() {
     output.attack.value = 0.002;
     output.release.value = 0.1;
     output.connect(context.destination);
+    loadClips();
   }
   // iPad Safari suspends the context again after the tab is backgrounded.
   if (context.state === 'suspended') context.resume().catch(() => {});
+  return true;
+}
+
+// Recorded clips for the two sounds the room hears most. Decoding them into
+// buffers up front lets them fire instantly and overlap, which an <audio>
+// element cannot do reliably on iPad. The synthesised versions remain as the
+// fallback while a clip is still loading or if it fails to load.
+const CLIP_FILES = {
+  ding: '../audio/good-answer.mp3',
+  buzzer: '../audio/wrong-answer.mp3',
+};
+const clips = {};
+
+function loadClips() {
+  Object.entries(CLIP_FILES).forEach(async ([name, path]) => {
+    try {
+      const response = await fetch(new URL(path, import.meta.url));
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      clips[name] = await context.decodeAudioData(await response.arrayBuffer());
+    } catch (error) {
+      console.warn(`Sound clip "${name}" unavailable; using the synthesised version.`, error);
+    }
+  });
+}
+
+/** Plays a recorded clip if it is ready. Returns false so callers can fall back. */
+function playClip(name) {
+  if (!context || muted) return true;
+  if (!clips[name]) return false;
+  if (context.state === 'suspended') context.resume().catch(() => {});
+  const source = context.createBufferSource();
+  source.buffer = clips[name];
+  source.connect(context.destination);
+  source.start();
   return true;
 }
 
@@ -92,6 +128,7 @@ const buzz = (duration, volume = 0.16) => [
  * gives the bite; the sine and triangle partials give the ring.
  */
 export function ding() {
+  if (playClip('ding')) return;
   const attack = 0.003;
   play([
     { frequency: 3136, duration: 0.06, type: 'square', volume: 0.3, attack },
@@ -113,6 +150,7 @@ export function blip() {
  * grate, and it holds flat then cuts dead instead of fading.
  */
 export function buzzer() {
+  if (playClip('buzzer')) return;
   const shared = { duration: 0.9, attack: 0.004, sustain: true };
   play([
     { frequency: 98, type: 'sawtooth', volume: 0.5, ...shared },

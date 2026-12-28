@@ -11,7 +11,7 @@ A Family Feud-style party game for one in-person game night. Josh hosts from his
 - Realtime sync through Firebase Realtime Database (free Spark plan), loaded from the Firebase CDN as ES modules.
 - Must be usable this week. Favor simple and reliable over clever.
 - All relative URLs, because the site is served from the `/family-feud/` subpath.
-- No copyrighted assets. Sounds are synthesized with the Web Audio API. Visual style evokes the show without copying logos.
+- Sounds are synthesized with the Web Audio API, except the answer ding and wrong-answer buzzer, which use recorded clips of the show's sound effects in `audio/` (Josh's decision, 2026-12-27). Visual style evokes the show without copying logos.
 
 ## Users and devices
 
