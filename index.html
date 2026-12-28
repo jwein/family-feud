@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071a4a">
+  <title>Game night</title>
+  <!-- Empty icon: stops browsers requesting a favicon.ico that does not exist. -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body class="landing">
+  <main class="landing-main">
+    <h1 class="landing-title" id="title">Game night</h1>
+    <p class="landing-hint">Pick what this device is for.</p>
+    <nav class="landing-buttons">
+      <a class="landing-button landing-button-gold" href="host.html">
+        <strong>Host</strong>
+        <span>Phone controller</span>
+      </a>
+      <a class="landing-button" href="board.html">
+        <strong>Board</strong>
+        <span>Screen for the room</span>
+      </a>
+    </nav>
+  </main>
+
+  <script type="module">
+    // The game's name lives with the questions, so it is read from there.
+    import content from './data/questions.js';
+
+    if (typeof content?.title === 'string' && content.title.trim()) {
+      document.getElementById('title').textContent = content.title;
+      document.title = content.title;
+    }
+  </script>
+</body>
+</html>

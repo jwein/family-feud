@@ -1,0 +1,141 @@
+/* Shared palette, reset and the landing page. */
+
+:root {
+  --navy-900: #030b26;
+  --navy-800: #071a4a;
+  --navy-700: #0c2a74;
+  --blue-500: #1d54d6;
+  --blue-300: #6fa0ff;
+  --gold-500: #f6c343;
+  --gold-300: #ffe08a;
+  --gold-700: #b8860b;
+  --red-500: #e0342f;
+  --green-500: #35c26b;
+  --ink: #ffffff;
+  --ink-soft: #c5d3f5;
+  --font-display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background: radial-gradient(ellipse at 50% 0%, var(--navy-700) 0%, var(--navy-800) 45%, var(--navy-900) 100%) fixed;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Removes the double-tap zoom delay on every control. */
+a,
+button,
+input,
+select,
+label {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold-300);
+  outline-offset: 2px;
+}
+
+/* Landing page ------------------------------------------------------------ */
+
+.landing-main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.landing-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 10vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--gold-500);
+  text-shadow: 0 0.06em 0 var(--gold-700), 0 0.14em 0.3em rgba(0, 0, 0, 0.6);
+}
+
+.landing-hint {
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}
+
+.landing-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 44rem;
+}
+
+.landing-button {
+  flex: 1 1 16rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 2rem 1.5rem;
+  border-radius: 1.25rem;
+  border: 3px solid var(--blue-300);
+  background: linear-gradient(180deg, var(--blue-500) 0%, var(--navy-700) 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 0.6rem 1.5rem rgba(0, 0, 0, 0.45);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.landing-button strong {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  text-transform: uppercase;
+}
+
+.landing-button span {
+  color: var(--ink-soft);
+}
+
+.landing-button-gold {
+  border-color: var(--gold-300);
+  background: linear-gradient(180deg, var(--gold-300) 0%, var(--gold-500) 55%, var(--gold-700) 100%);
+  color: var(--navy-900);
+}
+
+.landing-button-gold span {
+  color: var(--navy-800);
+}

@@ -1,0 +1,39 @@
+# Phase Progress
+
+Last updated: 2026-12-27
+
+## Phase 1 — Foundation
+
+- [x] Decisions confirmed with Josh: Firebase sync, questions supplied in chat, sounds and Fast Money in scope
+- [x] Local project created at `~/Projects/family-feud`
+- [x] `PRD.md` written
+- [x] GitHub repo `jwein/family-feud` created and Pages enabled
+- [ ] Firebase project created by Josh, config pasted into `js/firebase-config.js`, rules published
+
+## Phase 2 — Core game
+
+- [x] Pure game logic in `js/game.js` with unit tests (52 tests, `node --test tests/`)
+- [x] Sync layer with Firebase and local adapters (local adapter exercised in a browser; Firebase adapter written but NOT yet run against a real project)
+- [x] Host controller for main rounds
+- [x] Board display for main rounds
+- [x] Fast Money on host and board
+- [x] Sounds (synthesized; code runs without errors, not yet heard by a person)
+- [x] `database.rules.json`, sample content in `data/questions.js`, `README.md`
+
+## Phase 3 — Verification and polish
+
+- [ ] Two-tab local test of a full game (an automated headless-Chrome run with the local adapter passed during Phase 2; a hands-on pass is still needed)
+- [ ] Live test: phone on cellular, board on laptop
+- [ ] Phone lock and board refresh recovery confirmed
+
+## Phase 4 — Content
+
+- [ ] Josh sends categories and survey results
+- [ ] Real content loaded into `data/questions.js` and validated
+- [ ] Dry run
+
+## Future tasks
+
+- Run the Firebase adapter against the real project once the config is pasted (create room, board join, rule denial for a non-host write).
+- Listen to the sounds on the actual board device and adjust volumes if needed.
+- Check the host page on a real iPhone (wake lock, keyboard behaviour in Fast Money, safe-area padding).

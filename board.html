@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030b26">
+  <title>Board</title>
+  <!-- Empty icon: stops browsers requesting a favicon.ico that does not exist. -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/board.css">
+</head>
+<body class="board-page">
+  <div id="app"></div>
+  <!-- Strike flashes are drawn here, outside the patched view, so an incoming
+       state update cannot cut an animation short. -->
+  <div id="effects" aria-hidden="true"></div>
+  <noscript>This page needs JavaScript.</noscript>
+  <script type="module" src="js/board.js"></script>
+</body>
+</html>
