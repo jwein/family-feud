@@ -238,6 +238,9 @@ function roundView(state) {
       h('div', { class: 'center' },
         h('p', { class: 'title' }, state.title),
         h('p', { class: 'round-label' }, `Round ${state.roundIndex + 1}`),
+        // Always rendered (and hidden by CSS when empty) so the siblings keep
+        // their positions when the view is patched between rounds.
+        h('p', { class: 'round-name' }, round.name || null),
         h('p', { class: 'bank' }, round.bank),
       ),
       teamBox(state, 1),

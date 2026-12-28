@@ -252,7 +252,7 @@ function roundView(state) {
 
   return h('main', { class: 'view', 'data-key': `round-${state.roundIndex}` },
     h('section', { class: 'panel' },
-      h('p', { class: 'label' }, `Round ${state.roundIndex + 1} of ${state.rounds.length}`),
+      h('p', { class: 'label' }, `Round ${state.roundIndex + 1} of ${state.rounds.length}${roundContent.name ? ` · ${roundContent.name}` : ''}`),
       h('p', { class: 'question' }, roundContent.question),
       button(
         round.questionShown ? 'Question is on the board · Hide' : 'Show question on board',

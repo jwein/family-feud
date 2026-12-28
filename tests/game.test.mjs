@@ -607,3 +607,33 @@ describe('restore', () => {
     assert.ok(!isStateCompatible({}, content));
   });
 });
+
+describe('round names', () => {
+  const named = () => ({
+    title: 'T',
+    rounds: [{ ...question('A', [30, 20, 10]), name: 'Picnics' }, question('B', [30, 20, 10])],
+    fastMoney: Array.from({ length: 5 }, (_, index) => question(`F${index}`, [30, 20, 10])),
+  });
+
+  test('a round name is public from the start and survives normalisation', () => {
+    const content = named();
+    const publicState = toPublicState(createInitialState(content), content);
+    assert.equal(publicState.round.name, 'Picnics');
+    assert.equal(publicState.round.question, '');
+    assert.equal(normalizePublicState(JSON.parse(JSON.stringify(publicState))).round.name, 'Picnics');
+  });
+
+  test('a round without a name publishes an empty name', () => {
+    const content = named();
+    const state = applyAction(applyAction(createInitialState(content), { type: 'START_GAME' }, content), { type: 'NEXT_ROUND' }, content);
+    assert.equal(toPublicState(state, content).round.name, '');
+    assert.equal(normalizePublicState({ round: {} }).round.name, '');
+  });
+
+  test('validation accepts a missing name and rejects an empty one', () => {
+    assert.deepEqual(validateContent(named()), []);
+    const content = named();
+    content.rounds[0].name = '  ';
+    assert.equal(validateContent(content).length, 1);
+  });
+});

@@ -5,6 +5,8 @@
 // Format rules (the host page checks these on load and names any bad entry):
 //   - title:     the name shown on the board and host screens.
 //   - rounds:    one entry per main round, each with 3 to 8 answers.
+//   - name:      optional short label for a round, shown on the board beside
+//                the round number for the whole round (keep it to a few words).
 //   - fastMoney: exactly 5 questions, same shape as a round.
 //   - answers:   listed highest points first; points are whole numbers above 0.
 // =============================================================================
@@ -14,6 +16,7 @@ export default {
 
   rounds: [
     {
+      name: "Packing",
       question: '[SAMPLE] Name something people forget to pack for a trip',
       answers: [
         { text: 'Phone charger', points: 34 },
@@ -25,6 +28,7 @@ export default {
       ],
     },
     {
+      name: "Running Late",
       question: '[SAMPLE] Name a reason someone might be late to a party',
       answers: [
         { text: 'Traffic', points: 38 },
@@ -34,6 +38,7 @@ export default {
       ],
     },
     {
+      name: "Junk Drawer",
       question: '[SAMPLE] Name something you would find in a junk drawer',
       answers: [
         { text: 'Batteries', points: 25 },
@@ -47,6 +52,7 @@ export default {
       ],
     },
     {
+      name: "Finger Food",
       question: '[SAMPLE] Name a food people eat with their hands',
       answers: [
         { text: 'Pizza', points: 36 },
@@ -57,6 +63,7 @@ export default {
       ],
     },
     {
+      name: "Can't Sleep",
       question: '[SAMPLE] Name something people do when they cannot fall asleep',
       answers: [
         { text: 'Scroll on their phone', points: 33 },
@@ -69,6 +76,7 @@ export default {
       ],
     },
     {
+      name: "House Guests",
       question: '[SAMPLE] Name something a house guest should never do',
       answers: [
         { text: 'Overstay their welcome', points: 30 },

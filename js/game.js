@@ -51,6 +51,10 @@ function validateQuestion(entry, label, errors) {
   if (!isFilledString(entry.question)) {
     errors.push(`${label}: "question" must be non-empty text.`);
   }
+  // Optional short label shown beside the round number on the board.
+  if (entry.name !== undefined && !isFilledString(entry.name)) {
+    errors.push(`${label}: "name" is optional, but when present it must be non-empty text.`);
+  }
   if (!Array.isArray(entry.answers)) {
     errors.push(`${label}: "answers" must be a list.`);
     return;
@@ -434,6 +438,8 @@ export function toPublicState(state, content) {
     roundIndex: state.roundIndex,
     roundCount: state.rounds.length,
     round: {
+      // The name is a category label, not a spoiler, so it shows from the start.
+      name: isFilledString(roundContent.name) ? roundContent.name.trim() : '',
       questionShown: round.questionShown,
       question: round.questionShown ? roundContent.question : '',
       answers: roundContent.answers.map((answer, index) => (
@@ -506,6 +512,7 @@ export function normalizePublicState(raw) {
     roundIndex: toNumber(raw.roundIndex),
     roundCount: toNumber(raw.roundCount),
     round: {
+      name: toText(round.name),
       questionShown: round.questionShown === true,
       question: toText(round.question),
       answers: toList(round.answers).map((answer) => (

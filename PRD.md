@@ -45,6 +45,7 @@ export default {
   title: "Friends Feud",
   rounds: [
     {
+      name: "New Year's", // optional short label shown on the board for the whole round
       question: "Name something people do on New Year's Eve",
       answers: [
         { text: "Kiss at midnight", points: 32 },
