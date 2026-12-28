@@ -14,11 +14,13 @@
 // =============================================================================
 
 export const firebaseConfig = {
-  apiKey: 'PASTE_API_KEY',
-  authDomain: 'PASTE_PROJECT_ID.firebaseapp.com',
-  databaseURL: 'https://PASTE_PROJECT_ID-default-rtdb.firebaseio.com',
-  projectId: 'PASTE_PROJECT_ID',
-  appId: 'PASTE_APP_ID',
+  apiKey: 'AIzaSyB5DdTYn-h8cQ8kpmSbuPZuUUc5Uqkg-_E',
+  authDomain: 'parkfued.firebaseapp.com',
+  databaseURL: 'https://parkfued-default-rtdb.firebaseio.com',
+  projectId: 'parkfued',
+  storageBucket: 'parkfued.firebasestorage.app',
+  messagingSenderId: '544718227537',
+  appId: '1:544718227537:web:4b08ee3674da73b30e9070',
 };
 
 /** True once the placeholders above have been replaced with a real config. */
