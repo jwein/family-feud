@@ -8,7 +8,7 @@ Last updated: 2026-12-27
 - [x] Local project created at `~/Projects/family-feud`
 - [x] `PRD.md` written
 - [x] GitHub repo `jwein/family-feud` created and Pages enabled
-- [ ] Firebase project created by Josh, config pasted into `js/firebase-config.js`, rules published
+- [x] Firebase project `parkfued` created by Josh, config in `js/firebase-config.js`, rules published and verified against the live database (host-only writes, public room read)
 
 ## Phase 2 — Core game
 
