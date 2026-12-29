@@ -1,6 +1,6 @@
 # Phase Progress
 
-Last updated: 2026-12-27
+Last updated: 2026-12-29
 
 ## Phase 1 — Foundation
 
@@ -28,12 +28,19 @@ Last updated: 2026-12-27
 
 ## Phase 4 — Content
 
-- [ ] Josh sends categories and survey results
-- [ ] Real content loaded into `data/questions.js` and validated
+- [x] Five main rounds loaded into `data/questions.js` and validated at 100 points each
 - [ ] Dry run
+
+## Planned change — Cut Fast Money
+
+For now, choose **End game** after awarding Parkfield to show the final scores.
+
+- [ ] Keep the last round's reveal and award controls, then go straight to the existing final screen when the host ends the game. Remove both Fast Money entry points.
+- [ ] Remove the Fast Money questions and validation requirement together, then retire the bonus-round state, timer, board display and sounds.
+- [ ] Replace the six-round sample test with checks for five 100-point rounds. Update the rules and verify the final scores, ties and undo on the host and board.
 
 ## Future tasks
 
 - Run the Firebase adapter against the real project once the config is pasted (create room, board join, rule denial for a non-host write).
 - Listen to the sounds on the actual board device and adjust volumes if needed.
-- Check the host page on a real iPhone (wake lock, keyboard behaviour in Fast Money, safe-area padding).
+- Check the host page on a real iPhone (wake lock, safe-area padding).
